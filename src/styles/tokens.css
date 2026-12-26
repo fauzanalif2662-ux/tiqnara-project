@@ -1,0 +1,67 @@
+/* Satu-satunya tempat untuk nilai warna, ukuran huruf, dan jarak. */
+:root {
+  /* Warna brand */
+  --cream: #ece8de;
+  --obsidian: #1a232a;
+  --emerald: #0f5c4c;
+
+  /* Turunan opacity */
+  --obsidian-muted: rgb(26 35 42 / 0.76);
+  --obsidian-line: rgb(26 35 42 / 0.2);
+  --cream-muted: rgb(236 232 222 / 0.76);
+  --cream-line: rgb(236 232 222 / 0.24);
+
+  /* Jarak */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+
+  /* Tata letak */
+  --content-max: 1120px;
+  --page-edge: 20px;
+  --section-y: var(--space-64);
+  --measure: 65ch;
+  --touch-min: 44px;
+  --line: 1px;
+  --radius: 8px;
+
+  /* Huruf: ukuran/tinggi baris */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --text-h1: 700 34px/40px var(--font-display);
+  --text-h2: 700 26px/32px var(--font-display);
+  --text-h3: 600 20px/28px var(--font-display);
+  --text-body: 400 16px/24px var(--font-body);
+  --text-ui: 600 16px/24px var(--font-body);
+  --text-caption: 400 12px/16px var(--font-body);
+  --track-h1: -0.025em;
+  --track-h2: -0.02em;
+
+  /* Logo. Inset = ruang kosong bawaan di tepi file SVG, dipakai agar
+     bentuk logo (bukan kanvasnya) sejajar dengan tepi konten. */
+  --logo-w: 144px;
+  --logo-inset: calc(var(--logo-w) * 0.0417);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-edge: var(--space-48);
+    --section-y: var(--space-96);
+    --text-h1: 700 44px/52px var(--font-display);
+    --text-h2: 700 32px/40px var(--font-display);
+    --logo-w: 216px;
+    --logo-inset: calc(var(--logo-w) * 0.0689);
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --section-y: var(--space-128);
+  }
+}

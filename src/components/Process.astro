@@ -1,0 +1,81 @@
+---
+import { process } from '../data/site';
+---
+
+<section class="section" id="cara-kerja" aria-labelledby="cara-kerja-judul">
+  <div class="container">
+    <h2 id="cara-kerja-judul">{process.title}</h2>
+    <ol role="list">
+      {
+        process.steps.map((step) => (
+          <li>
+            <h3>{step.name}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* Section sebelumnya sudah memberi jarak bawah. */
+  .section {
+    padding-top: 0;
+    scroll-margin-top: var(--space-48);
+  }
+
+  ol {
+    display: grid;
+    gap: var(--space-32);
+    margin-top: var(--space-32);
+    counter-reset: step;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: var(--space-32) 1fr;
+    gap: var(--space-8) 0;
+    counter-increment: step;
+  }
+
+  li::before {
+    content: counter(step);
+    color: var(--emerald);
+    font: var(--text-h3);
+  }
+
+  p {
+    grid-column: 2;
+    color: var(--obsidian-muted);
+  }
+
+  @media (min-width: 768px) {
+    ol {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-48) var(--space-32);
+      margin-top: var(--space-48);
+    }
+
+    li {
+      display: block;
+      padding-top: var(--space-16);
+      border-top: var(--line) solid var(--obsidian-line);
+    }
+
+    li::before {
+      display: block;
+      margin-bottom: var(--space-32);
+    }
+
+    p {
+      margin-top: var(--space-8);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    ol {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

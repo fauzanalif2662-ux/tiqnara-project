@@ -1,0 +1,64 @@
+---
+import { contact, contactSection, cta } from '../data/site';
+
+const href = contact.whatsapp
+  ? `https://wa.me/${contact.whatsapp}`
+  : contact.email
+    ? `mailto:${contact.email}`
+    : null;
+---
+
+<section class="section" id="kontak" aria-labelledby="kontak-judul">
+  <div class="container layout">
+    <h2 id="kontak-judul">{contactSection.title}</h2>
+    {
+      href ? (
+        <a class="button cream" href={href}>{cta.label}</a>
+      ) : (
+        <button class="button pending" type="button" disabled>{contactSection.pendingLabel}</button>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .section {
+    background: var(--obsidian);
+    color: var(--cream);
+  }
+
+  .layout {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-32);
+  }
+
+  .cream {
+    background: var(--cream);
+    color: var(--obsidian);
+  }
+
+  .cream:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--space-4);
+  }
+
+  .cream:focus-visible {
+    outline-color: var(--cream);
+  }
+
+  .pending,
+  .pending:hover {
+    border: var(--line) solid var(--cream-line);
+    background: transparent;
+    color: var(--cream-muted);
+    cursor: not-allowed;
+  }
+
+  @media (min-width: 768px) {
+    .layout {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+</style>

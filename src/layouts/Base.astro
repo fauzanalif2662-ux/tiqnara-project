@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+import faviconLight from '../../brand/logo/TIQNARA_Symbol_Obsidian_Transparent.svg?url&no-inline';
+import faviconDark from '../../brand/logo/TIQNARA_Symbol_Cream_Transparent.svg?url&no-inline';
+
+// Canonical dan og:image butuh alamat absolut; aktif setelah `site` diisi di astro.config.mjs.
+const pageUrl = Astro.site ? new URL('/', Astro.site).href : null;
+const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : null;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:locale" content={site.locale} />
+    {pageUrl && <link rel="canonical" href={pageUrl} />}
+    {pageUrl && <meta property="og:url" content={pageUrl} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    {ogImage && <meta property="og:image:alt" content={site.name} />}
+    {ogImage && <meta name="twitter:card" content="summary_large_image" />}
+    <link rel="icon" type="image/svg+xml" href={faviconLight} media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href={faviconDark} media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,46 @@
+---
+import { audience } from '../data/site';
+---
+
+<section class="section" id="untuk-siapa" aria-labelledby="untuk-siapa-judul">
+  <div class="container layout">
+    <h2 id="untuk-siapa-judul">{audience.title}</h2>
+    <ul>
+      {
+        audience.items.map((item) => (
+          <li>
+            <h3>{item.name}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .layout,
+  ul {
+    display: grid;
+    gap: var(--space-32);
+  }
+
+  p {
+    margin-top: var(--space-8);
+    color: var(--obsidian-muted);
+  }
+
+  @media (min-width: 768px) {
+    ul {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-48) var(--space-32);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .layout {
+      grid-template-columns: 5fr 7fr;
+      align-items: baseline;
+    }
+  }
+</style>

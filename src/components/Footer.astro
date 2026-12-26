@@ -1,0 +1,105 @@
+---
+import { site, nav, footer } from '../data/site';
+import logoPrimary from '../../brand/logo/TIQNARA_Primary_Horizontal_Cream_Transparent.svg?url&no-inline';
+import logoCompact from '../../brand/logo/TIQNARA_Compact_Horizontal_Cream_Transparent.svg?url&no-inline';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container">
+    <div class="inner">
+      <picture class="logo">
+        <source media="(min-width: 768px)" srcset={logoPrimary} width="530" height="170" />
+        <img src={logoCompact} alt={site.name} width="515" height="148" />
+      </picture>
+
+      <nav aria-label={footer.navLabel}>
+        <ul>
+          {nav.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <p class="meta">
+        <span>{footer.handle}</span>
+        <span>© {year}</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--obsidian);
+    color: var(--cream);
+  }
+
+  .inner {
+    display: grid;
+    gap: var(--space-24);
+    padding-block: var(--space-32);
+    border-top: var(--line) solid var(--cream-line);
+  }
+
+  .logo {
+    margin-left: calc(-1 * var(--logo-inset));
+  }
+
+  .logo img {
+    width: var(--logo-w);
+    height: auto;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-24);
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--space-4);
+  }
+
+  .meta {
+    display: flex;
+    gap: var(--space-24);
+    color: var(--cream-muted);
+  }
+
+  @media (min-width: 768px) {
+    .inner {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+
+    .meta {
+      grid-column: 1 / -1;
+      justify-content: space-between;
+      max-width: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .inner {
+      grid-template-columns: 1fr auto auto;
+      column-gap: var(--space-48);
+    }
+
+    .meta {
+      grid-column: auto;
+    }
+
+    ul {
+      column-gap: var(--space-32);
+    }
+  }
+</style>

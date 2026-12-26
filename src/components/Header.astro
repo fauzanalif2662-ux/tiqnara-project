@@ -1,0 +1,145 @@
+---
+import { site, nav, cta } from '../data/site';
+import logoPrimary from '../../brand/logo/TIQNARA_Primary_Horizontal_Obsidian_Transparent.svg?url&no-inline';
+import logoCompact from '../../brand/logo/TIQNARA_Compact_Horizontal_Obsidian_Transparent.svg?url&no-inline';
+---
+
+<header class="header">
+  <div class="container bar">
+    <a class="logo" href="/">
+      <picture>
+        <source media="(min-width: 768px)" srcset={logoPrimary} width="530" height="170" />
+        <img src={logoCompact} alt={site.name} width="515" height="148" />
+      </picture>
+    </a>
+
+    <nav class="desktop" aria-label={nav.label}>
+      <ul>
+        {nav.links.map((link) => <li><a class="link" href={link.href}>{link.label}</a></li>)}
+      </ul>
+      <a class="button" href={cta.href}>{cta.label}</a>
+    </nav>
+
+    <details class="mobile">
+      <summary>{nav.menuLabel}</summary>
+      <nav class="panel" aria-label={nav.label}>
+        <ul>
+          {nav.links.map((link) => <li><a class="link" href={link.href}>{link.label}</a></li>)}
+        </ul>
+        <a class="button" href={cta.href}>{cta.label}</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // Menu tetap berfungsi tanpa JS; skrip ini hanya menutupnya kembali.
+  const menu = document.querySelector<HTMLDetailsElement>('details.mobile');
+  menu?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !menu?.open) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>
+
+<style>
+  .header {
+    position: relative;
+    border-bottom: var(--line) solid var(--obsidian-line);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: var(--space-8);
+  }
+
+  .logo {
+    display: flex;
+    flex: none;
+    align-items: center;
+    min-height: var(--touch-min);
+    margin-left: calc(-1 * var(--logo-inset));
+  }
+
+  .logo img {
+    width: var(--logo-w);
+    height: auto;
+  }
+
+  .link {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    text-decoration: none;
+  }
+
+  .link:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--space-4);
+  }
+
+  .desktop {
+    display: none;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    padding-inline: var(--space-16);
+    border: var(--line) solid var(--obsidian-line);
+    border-radius: var(--radius);
+    font: var(--text-ui);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile[open] summary {
+    border-color: var(--obsidian);
+  }
+
+  .panel {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    inset-inline: 0;
+    padding: var(--space-8) var(--page-edge) var(--space-24);
+    background: var(--cream);
+    border-block: var(--line) solid var(--obsidian-line);
+  }
+
+  .panel li {
+    border-bottom: var(--line) solid var(--obsidian-line);
+  }
+
+  .panel .link {
+    min-height: var(--space-48);
+  }
+
+  .panel .button {
+    width: 100%;
+    margin-top: var(--space-24);
+  }
+
+  @media (min-width: 1024px) {
+    .mobile {
+      display: none;
+    }
+
+    .desktop,
+    .desktop ul {
+      display: flex;
+      align-items: center;
+      gap: var(--space-32);
+    }
+  }
+</style>
