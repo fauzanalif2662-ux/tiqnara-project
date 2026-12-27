@@ -11,10 +11,13 @@ export const site = {
   locale: 'id_ID',
 };
 
-// TODO: isi kontak resmi setelah tersedia. Jangan mengarang nomor atau email.
-export const contact: { whatsapp: string | null; email: string | null } = {
+// Jangan mengarang nomor atau email. Jika keduanya terisi, WhatsApp yang dipakai.
+export const contact: {
+  whatsapp: string | null;
+  email: string | null;
+} = {
   whatsapp: null, // TODO: format internasional tanpa tanda, diawali 62
-  email: null, // TODO
+  email: 'tiqnara@gmail.com',
 };
 
 export const cta = {
@@ -25,26 +28,29 @@ export const cta = {
 export const nav = {
   label: 'Navigasi utama',
   menuLabel: 'Menu',
+  closeLabel: 'Tutup menu',
   links: [
     { label: 'Solusi', href: '#solusi' },
-    { label: 'Tentang', href: '#tentang' },
+    { label: 'Tentang', href: '#siapa-tiqnara' },
     { label: 'Cara Kerja', href: '#cara-kerja' },
   ],
 };
 
 export const hero = {
-  title: 'Solusi digital untuk pesantren, lembaga tahfizh, dan\u00A0masjid.',
-  text: 'Kami berupaya memahami alur kerja lembaga Anda sebelum menentukan\u00A0solusi.',
-  secondary: { label: 'Lihat solusi', href: '#solusi' },
+  // \n = pindah baris.
+  title: 'Teknologi tertata,\nlembaga bermakna.',
+  text: 'TIQNARA mengembangkan solusi digital untuk pesantren, lembaga tahfizh, dan masjid, dimulai dengan memahami cara kerja\u00A0Anda.',
+  button: { label: 'Hubungi kami', href: '#kontak' },
 };
 
-export const audience = {
-  title: 'Untuk siapa',
-  items: [
-    { name: 'Pesantren', text: 'Pencatatan dan koordinasi administrasi yang lebih tertata.' },
-    { name: 'Lembaga tahfizh', text: 'Pengelolaan program belajar dan informasi yang jelas.' },
-    { name: 'Masjid', text: 'Solusi yang disesuaikan dengan kebutuhan digital pengurus masjid.' },
-    { name: 'Organisasi dan bisnis', text: 'Koordinasi, pengelolaan kegiatan, aktivitas dagang, dan solusi khusus.' },
+export const about = {
+  label: 'Siapa TIQNARA?',
+  // \n = pindah baris.
+  title: 'Teknologi adalah keahlian\u00A0kami.\nManfaat adalah\u00A0tujuannya.',
+  text: 'TIQNARA adalah perusahaan teknologi yang berkarya dengan amanah dan ketelitian. Kami memulai dari ekosistem Muslim, dan terbuka bagi organisasi serta bisnis yang lebih\u00A0luas.',
+  facts: [
+    { name: 'Fokus awal', text: 'Pesantren, lembaga tahfizh, dan\u00A0masjid' },
+    { name: 'Layanan', text: 'SaaS, pengembangan software, dan solusi digital sesuai kebutuhan' },
   ],
 };
 
@@ -56,16 +62,28 @@ export const solutions = {
     { name: 'Meeting Management', text: 'Mendukung pengelolaan dan koordinasi kegiatan pertemuan.', lang: 'en' },
     { name: 'Adzan Cloud', text: 'Untuk kebutuhan digital masjid dan lingkungan Muslim.' },
     { name: 'Toko Online', text: 'Mendukung aktivitas penjualan dan perdagangan daring.' },
-    { name: 'Custom Software Development', text: 'Pengembangan perangkat lunak sesuai kebutuhan organisasi Anda.', lang: 'en' },
+    { name: 'Custom Software\u00A0Development', text: 'Pengembangan perangkat lunak sesuai kebutuhan organisasi Anda.', lang: 'en' },
   ],
 };
 
 export const philosophy = {
   title: 'Makna di\u00A0balik nama\u00A0TIQNARA',
   items: [
-    { name: 'Tiqniyyah', text: 'Teknologi adalah alat untuk menyelesaikan masalah.', tone: 'cream' },
-    { name: 'Itqan', text: 'Ketelitian dan kesungguhan dalam setiap karya.', tone: 'obsidian' },
-    { name: "Naf'", text: 'Setiap inovasi seharusnya memberi manfaat nyata.', tone: 'emerald' },
+    {
+      name: 'Tiqniyyah',
+      meaning: 'Teknologi',
+      text: 'Teknologi adalah alat untuk menyelesaikan masalah, menghubungkan proses, dan membantu pekerjaan manusia.',
+    },
+    {
+      name: 'Itqan',
+      meaning: 'Ketelitian dan kualitas',
+      text: 'Kesungguhan dalam berkarya tercermin pada kualitas produk, desain, dokumentasi, serta pelayanan.',
+    },
+    {
+      name: 'Naf’',
+      meaning: 'Kebermanfaatan',
+      text: 'Setiap inovasi seharusnya memberi manfaat nyata. Kualitas diukur dari relevansi terhadap kebutuhan, bukan kerumitan teknologi.',
+    },
   ],
 };
 
@@ -80,7 +98,41 @@ export const process = {
 };
 
 export const contactSection = {
-  title: 'Ceritakan kebutuhan lembaga\u00A0Anda.',
+  title: 'Pintu kami selalu\u00A0terbuka.',
+  text: 'Ceritakan kebutuhan lembaga Anda atau diskusikan ide kolaborasi bersama kami. Kami menyambut siapa saja yang ingin bertumbuh\u00A0bersama.',
+  optionalLabel: 'opsional',
+  fields: [
+    { name: 'nama', label: 'Nama', type: 'text', autocomplete: 'name', required: true },
+    { name: 'lembaga', label: 'Nama lembaga', type: 'text', autocomplete: 'organization', required: true },
+    {
+      name: 'whatsapp',
+      label: 'Nomor WhatsApp',
+      type: 'tel',
+      autocomplete: 'tel',
+      required: true,
+      pattern: '[0-9+\\-\\s]{9,20}',
+      hint: 'Contoh: 0812 3456 7890',
+    },
+    { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', required: false },
+    { name: 'kebutuhan', label: 'Kebutuhan', multiline: true, required: true },
+  ] as {
+    name: string;
+    label: string;
+    required: boolean;
+    type?: 'text' | 'tel' | 'email';
+    autocomplete?: 'name' | 'organization' | 'tel' | 'email';
+    pattern?: string;
+    hint?: string;
+    multiline?: boolean;
+  }[],
+  subject: 'Konsultasi kebutuhan lembaga',
+  submitEmail: 'Kirim lewat email',
+  submitWhatsapp: 'Kirim lewat WhatsApp',
+  noteEmail: 'Aplikasi email Anda akan terbuka dengan pesan yang sudah\u00A0terisi.',
+  noteWhatsapp: 'WhatsApp akan terbuka dengan pesan yang sudah\u00A0terisi.',
+  sentEmail: 'Pesan sudah disiapkan. Tekan kirim di aplikasi email Anda. Jika tidak terbuka,',
+  sentWhatsapp: 'Pesan sudah disiapkan. Tekan kirim di WhatsApp.',
+  gmailLabel: 'buka lewat Gmail.',
   // Tampil selama `contact` di atas masih kosong.
   pendingLabel: 'Kontak segera tersedia',
 };

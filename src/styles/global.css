@@ -24,6 +24,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -85,8 +86,102 @@ a {
   padding-inline: var(--page-edge);
 }
 
+.arrow {
+  flex: none;
+  width: var(--space-16);
+  height: var(--space-16);
+  margin-left: var(--space-8);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform var(--fast) var(--ease);
+}
+
+/* Kartu kolom terpisah yang melayang sedikit saat ditunjuk atau disentuh.
+   Section pemakai mengisi --cell-bg, --cell-line, dan --cell-muted. */
+.cells {
+  display: grid;
+  gap: var(--space-16);
+  margin-top: var(--space-32);
+}
+
+.cells > li {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-8);
+  padding: var(--space-24);
+  border: var(--line) solid var(--cell-line);
+  border-radius: var(--radius);
+  background: var(--cell-bg);
+  transition:
+    transform 300ms var(--ease),
+    box-shadow 300ms var(--ease),
+    background-color var(--fast) ease,
+    border-color var(--fast) ease,
+    color var(--fast) ease;
+}
+
+.cells p {
+  color: var(--cell-muted);
+  transition: color var(--fast) ease;
+}
+
+/* Di layar sentuh, :hover tetap aktif setelah kartu diketuk sampai
+   pengunjung mengetuk tempat lain. */
+.cells > li:is(:hover, :active) {
+  border-color: var(--emerald);
+  background: var(--emerald);
+  box-shadow: var(--shadow-lift);
+  color: var(--cream);
+  transform: translateY(var(--lift));
+}
+
+.cells > li:is(:hover, :active) p {
+  color: var(--cream);
+}
+
+/* Mengisi celah di bawah kartu yang terangkat, agar tidak bergetar
+   saat kursor berada di tepi bawah. */
+.cells > li:hover::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: calc(-1 * var(--lift));
+  content: '';
+}
+
+@media (min-width: 768px) {
+  .cells {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-24);
+    margin-top: var(--space-48);
+  }
+
+  /* Subgrid: nama dan penjelasan sejajar di semua kolom sebaris. */
+  .cells > li {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: var(--space-48);
+    padding: var(--space-32) var(--space-24);
+  }
+}
+
 .section {
+  --cell-bg: var(--cream);
+  --cell-line: var(--obsidian-line);
+  --cell-muted: var(--obsidian-muted);
   padding-block: var(--section-y);
+}
+
+/* Section gelap, berselang-seling dengan section Cream. */
+.section.dark {
+  --cell-bg: var(--obsidian);
+  --cell-line: var(--cream-line);
+  --cell-muted: var(--cream-muted);
+  background: var(--obsidian);
+  color: var(--cream);
 }
 
 .button {
@@ -100,7 +195,7 @@ a {
   color: var(--cream);
   font: var(--text-ui);
   text-decoration: none;
-  transition: background-color 150ms ease;
+  transition: background-color var(--fast) ease;
 }
 
 .button:hover {
@@ -122,5 +217,10 @@ a {
   *::after {
     transition: none !important;
     animation: none !important;
+    transition-delay: 0s !important;
+  }
+
+  :root {
+    --lift: 0px;
   }
 }

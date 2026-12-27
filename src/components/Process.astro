@@ -5,10 +5,10 @@ import { process } from '../data/site';
 <section class="section" id="cara-kerja" aria-labelledby="cara-kerja-judul">
   <div class="container">
     <h2 id="cara-kerja-judul">{process.title}</h2>
-    <ol role="list">
+    <ol role="list" data-reveal>
       {
-        process.steps.map((step) => (
-          <li>
+        process.steps.map((step, i) => (
+          <li style={`--i: ${i}`}>
             <h3>{step.name}</h3>
             <p>{step.text}</p>
           </li>
@@ -19,34 +19,77 @@ import { process } from '../data/site';
 </section>
 
 <style>
-  /* Section sebelumnya sudah memberi jarak bawah. */
-  .section {
-    padding-top: 0;
-    scroll-margin-top: var(--space-48);
-  }
-
   ol {
     display: grid;
-    gap: var(--space-32);
     margin-top: var(--space-32);
     counter-reset: step;
   }
 
   li {
-    display: grid;
-    grid-template-columns: var(--space-32) 1fr;
-    gap: var(--space-8) 0;
+    --delay: calc(var(--i) * 350ms);
+    position: relative;
+    padding: 0 0 var(--space-32) var(--space-48);
     counter-increment: step;
   }
 
+  li:last-child {
+    padding-bottom: 0;
+  }
+
+  /* Penanda nomor */
   li::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    width: var(--space-32);
+    height: var(--space-32);
+    place-items: center;
+    border: var(--line) solid var(--emerald);
+    border-radius: var(--radius);
+    background: var(--emerald);
+    color: var(--cream);
     content: counter(step);
+    font: var(--text-ui);
+  }
+
+  /* Garis ke langkah berikutnya */
+  li:not(:last-child)::after {
+    position: absolute;
+    top: calc(var(--space-32) + var(--space-8));
+    bottom: var(--space-8);
+    left: var(--space-16);
+    width: var(--line);
+    background: var(--emerald);
+    content: '';
+    transform-origin: top left;
+  }
+
+  /* Urutan menyala dari langkah pertama ke terakhir. */
+  :global(.js) li::before {
+    background: transparent;
     color: var(--emerald);
-    font: var(--text-h3);
+    transition:
+      background-color var(--fast) ease var(--delay),
+      color var(--fast) ease var(--delay);
+  }
+
+  :global(.js) li::after {
+    transform: scale(0);
+    transition: transform 350ms linear var(--delay);
+  }
+
+  :global(.js) .in li::before {
+    background: var(--emerald);
+    color: var(--cream);
+  }
+
+  :global(.js) .in li::after {
+    transform: none;
   }
 
   p {
-    grid-column: 2;
+    margin-top: var(--space-8);
     color: var(--obsidian-muted);
   }
 
@@ -58,18 +101,22 @@ import { process } from '../data/site';
     }
 
     li {
-      display: block;
-      padding-top: var(--space-16);
-      border-top: var(--line) solid var(--obsidian-line);
+      padding: var(--space-64) 0 0;
     }
 
-    li::before {
-      display: block;
-      margin-bottom: var(--space-32);
+    li:not(:last-child)::after {
+      top: var(--space-16);
+      right: calc(-1 * var(--space-16));
+      bottom: auto;
+      left: var(--space-48);
+      width: auto;
+      height: var(--line);
     }
+  }
 
-    p {
-      margin-top: var(--space-8);
+  @media (min-width: 768px) and (max-width: 1023px) {
+    li:nth-child(2)::after {
+      display: none;
     }
   }
 

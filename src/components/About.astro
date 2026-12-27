@@ -1,0 +1,70 @@
+---
+import { about } from '../data/site';
+---
+
+<section class="section dark" id="siapa-tiqnara" aria-labelledby="siapa-tiqnara-judul">
+  <div class="container layout">
+    <div>
+      <p class="label">{about.label}</p>
+      <h2 id="siapa-tiqnara-judul">{about.title}</h2>
+    </div>
+    <div>
+      <p>{about.text}</p>
+      <ul class="cells">
+        {
+          about.facts.map((fact) => (
+            <li>
+              <h3>{fact.name}</h3>
+              <p>{fact.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    gap: var(--space-24);
+  }
+
+  .label {
+    margin-bottom: var(--space-16);
+    color: var(--cream-muted);
+    font: var(--text-label);
+  }
+
+  /* Kalimat kedua mulai di baris baru (\n di site.ts). */
+  h2 {
+    /* Lebih ringan dari H2 lain agar tidak bersaing dengan H1 di atasnya. */
+    font-weight: 500;
+    white-space: pre-line;
+  }
+
+  /* Berdampingan hanya jika tiap kartu cukup lebar; selain itu bertumpuk. */
+  .cells {
+    grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr));
+    margin-top: var(--space-32);
+  }
+
+  @media (min-width: 768px) {
+    .cells > li {
+      row-gap: var(--space-8);
+      padding: var(--space-24);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .layout {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-64);
+    }
+
+    /* Paragraf sejajar dengan baris pertama H2, bukan dengan label. */
+    .layout > :last-child {
+      padding-top: calc(var(--space-32) + var(--space-8));
+    }
+  }
+</style>

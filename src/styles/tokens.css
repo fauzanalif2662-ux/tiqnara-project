@@ -8,8 +8,10 @@
   /* Turunan opacity */
   --obsidian-muted: rgb(26 35 42 / 0.76);
   --obsidian-line: rgb(26 35 42 / 0.2);
+  --scrim: rgb(26 35 42 / 0.6);
   --cream-muted: rgb(236 232 222 / 0.76);
   --cream-line: rgb(236 232 222 / 0.24);
+  --cream-field: rgb(236 232 222 / 0.5);
 
   /* Jarak */
   --space-4: 4px;
@@ -30,6 +32,20 @@
   --touch-min: 44px;
   --line: 1px;
   --radius: 8px;
+  --header-h: 60px;
+  --drawer-w: 320px;
+  --card-min: 240px;
+  --symbol-w: min(160px, 100vw - 216px); /* menyisakan ruang untuk H1 di sebelahnya */
+  --hero-min: 520px;
+  --hero-max: 640px;
+
+  /* Gerak */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 200ms;
+  --slow: 900ms;
+  --drawer-time: 400ms;
+  --lift: -8px;
+  --shadow-lift: 0 16px 24px -16px rgb(26 35 42 / 0.4);
 
   /* Huruf: ukuran/tinggi baris */
   --font-display: 'Space Grotesk', system-ui, sans-serif;
@@ -39,24 +55,34 @@
   --text-h3: 600 20px/28px var(--font-display);
   --text-body: 400 16px/24px var(--font-body);
   --text-ui: 600 16px/24px var(--font-body);
+  --text-label: 600 14px/20px var(--font-body);
   --text-caption: 400 12px/16px var(--font-body);
   --track-h1: -0.025em;
   --track-h2: -0.02em;
 
   /* Logo. Inset = ruang kosong bawaan di tepi file SVG, dipakai agar
      bentuk logo (bukan kanvasnya) sejajar dengan tepi konten. */
-  --logo-w: 144px;
+  --logo-compact-w: 144px;
+  --logo-w: var(--logo-compact-w);
   --logo-inset: calc(var(--logo-w) * 0.0417);
 }
 
 @media (min-width: 768px) {
   :root {
     --page-edge: var(--space-48);
+    --header-h: 86px;
+    --symbol-w: 320px;
     --section-y: var(--space-96);
     --text-h1: 700 44px/52px var(--font-display);
     --text-h2: 700 32px/40px var(--font-display);
     --logo-w: 216px;
     --logo-inset: calc(var(--logo-w) * 0.0689);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --symbol-w: 440px;
   }
 }
 

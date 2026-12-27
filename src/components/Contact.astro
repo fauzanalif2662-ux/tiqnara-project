@@ -1,25 +1,107 @@
 ---
-import { contact, contactSection, cta } from '../data/site';
+import { contact, contactSection as copy } from '../data/site';
 
-const href = contact.whatsapp
-  ? `https://wa.me/${contact.whatsapp}`
-  : contact.email
-    ? `mailto:${contact.email}`
-    : null;
+const viaWhatsapp = Boolean(contact.whatsapp);
+const ready = Boolean(contact.whatsapp || contact.email);
 ---
 
 <section class="section" id="kontak" aria-labelledby="kontak-judul">
   <div class="container layout">
-    <h2 id="kontak-judul">{contactSection.title}</h2>
+    <div class="intro">
+      <h2 id="kontak-judul">{copy.title}</h2>
+      <p class="text">{copy.text}</p>
+    </div>
+
     {
-      href ? (
-        <a class="button cream" href={href}>{cta.label}</a>
+      ready ? (
+        <form
+          action={contact.email ? `mailto:${contact.email}` : undefined}
+          method="post"
+          enctype="text/plain"
+          data-email={contact.email}
+          data-whatsapp={contact.whatsapp}
+          data-subject={copy.subject}
+        >
+          {copy.fields.map((field) => (
+            <div class:list={['field', { wide: field.multiline }]}>
+              <label for={`kontak-${field.name}`}>
+                {field.label}
+                {!field.required && <span class="optional"> ({copy.optionalLabel})</span>}
+              </label>
+              {field.multiline ? (
+                <textarea
+                  id={`kontak-${field.name}`}
+                  name={field.label}
+                  rows="5"
+                  maxlength="1000"
+                  required={field.required}
+                />
+              ) : (
+                <input
+                  id={`kontak-${field.name}`}
+                  name={field.label}
+                  type={field.type}
+                  autocomplete={field.autocomplete}
+                  pattern={field.pattern}
+                  title={field.hint}
+                  maxlength="120"
+                  required={field.required}
+                />
+              )}
+            </div>
+          ))}
+          <div class="wide submit">
+            <button class="button cream" type="submit">
+              {viaWhatsapp ? copy.submitWhatsapp : copy.submitEmail}
+              <svg class="arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5" /></svg>
+            </button>
+            <div role="status">
+              <p class="note">{viaWhatsapp ? copy.noteWhatsapp : copy.noteEmail}</p>
+              <p class="sent" hidden>
+                {viaWhatsapp ? copy.sentWhatsapp : copy.sentEmail}
+                {!viaWhatsapp && (
+                  <a class="gmail" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">
+                    {copy.gmailLabel}
+                  </a>
+                )}
+              </p>
+            </div>
+          </div>
+        </form>
       ) : (
-        <button class="button pending" type="button" disabled>{contactSection.pendingLabel}</button>
+        <button class="button pending" type="button" disabled>{copy.pendingLabel}</button>
       )
     }
   </div>
 </section>
+
+<script>
+  // Situs statis: isian tidak disimpan. Pesan disusun lalu dibuka di
+  // WhatsApp atau aplikasi email pengunjung, dan mereka sendiri yang mengirim.
+  const form = document.querySelector<HTMLFormElement>('#kontak form');
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const { email, whatsapp, subject } = form.dataset;
+    const body = [...new FormData(form)]
+      .map(([label, value]) => [label, String(value).trim().replace(/\r?\n/g, '\r\n')])
+      .filter(([, value]) => value)
+      .map(([label, value]) => `${label}: ${value}`)
+      .join('\r\n');
+    const text = encodeURIComponent(body);
+    const title = encodeURIComponent(subject ?? '');
+
+    const gmail = form.querySelector<HTMLAnchorElement>('.gmail');
+    if (gmail) {
+      gmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${title}&body=${text}`;
+    }
+    form.querySelector<HTMLElement>('.note')!.hidden = true;
+    form.querySelector<HTMLElement>('.sent')!.hidden = false;
+    window.location.href = whatsapp
+      ? `https://wa.me/${whatsapp}?text=${text}`
+      : `mailto:${email}?subject=${title}&body=${text}`;
+  });
+</script>
 
 <style>
   .section {
@@ -27,28 +109,108 @@ const href = contact.whatsapp
     color: var(--cream);
   }
 
-  .layout {
+  .layout,
+  form {
     display: grid;
-    justify-items: start;
     gap: var(--space-32);
   }
 
-  .cream {
-    background: var(--cream);
-    color: var(--obsidian);
+  .text {
+    margin-top: var(--space-16);
+    color: var(--cream-muted);
   }
 
-  .cream:hover {
+  .gmail {
+    color: var(--cream);
     text-decoration: underline;
     text-underline-offset: var(--space-4);
+    white-space: nowrap;
+  }
+
+  form {
+    align-content: start;
+    gap: var(--space-24);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  label {
+    font: var(--text-ui);
+  }
+
+  .optional,
+  .note,
+  .sent {
+    color: var(--cream-muted);
+  }
+
+  .optional {
+    font: var(--text-body);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    min-height: var(--space-48);
+    padding: var(--space-8) var(--space-16);
+    border: var(--line) solid var(--cream-field);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--cream);
+    color-scheme: dark;
+    font: var(--text-body);
+    transition: border-color var(--fast) ease;
+  }
+
+  textarea {
+    display: block;
+    resize: vertical;
+  }
+
+  input:hover,
+  textarea:hover {
+    border-color: var(--cream);
+  }
+
+  input:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--cream);
+    border-radius: var(--radius);
+    outline: 2px solid var(--cream);
+    outline-offset: 0;
+  }
+
+  .submit {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-16);
+  }
+
+  .cream {
+    border: 0;
+    cursor: pointer;
+  }
+
+  .cream,
+  .cream:hover {
+    background: var(--cream);
+    color: var(--obsidian);
   }
 
   .cream:focus-visible {
     outline-color: var(--cream);
   }
 
+  .button:hover .arrow {
+    transform: translateX(var(--space-4));
+  }
+
   .pending,
   .pending:hover {
+    justify-self: start;
     border: var(--line) solid var(--cream-line);
     background: transparent;
     color: var(--cream-muted);
@@ -57,8 +219,28 @@ const href = contact.whatsapp
 
   @media (min-width: 768px) {
     .layout {
-      grid-template-columns: 1fr auto;
+      gap: var(--space-48);
+    }
+
+    form {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .wide {
+      grid-column: 1 / -1;
+    }
+
+    .submit {
+      grid-template-columns: auto 1fr;
       align-items: center;
+      gap: var(--space-24);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .layout {
+      grid-template-columns: 1fr 2fr;
+      gap: var(--space-64);
     }
   }
 </style>

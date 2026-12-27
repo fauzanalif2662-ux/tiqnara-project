@@ -14,6 +14,7 @@ const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : null;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{site.title}</title>
     <meta name="description" content={site.description} />
     <meta property="og:type" content="website" />
@@ -35,5 +36,23 @@ const ogImage = Astro.site ? new URL('/og.png', Astro.site).href : null;
   </head>
   <body>
     <slot />
+
+    <script>
+      // Safari iOS hanya mengaktifkan :active (kartu melayang) jika ada pendengar sentuhan.
+      document.addEventListener('touchstart', () => {}, { passive: true });
+
+      // Menandai elemen [data-reveal] sekali saat masuk layar. Tanpa JS, semua isi tetap tampil.
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        },
+        { threshold: 0.25 },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+    </script>
   </body>
 </html>

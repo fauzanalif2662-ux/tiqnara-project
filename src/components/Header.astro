@@ -2,6 +2,7 @@
 import { site, nav, cta } from '../data/site';
 import logoPrimary from '../../brand/logo/TIQNARA_Primary_Horizontal_Obsidian_Transparent.svg?url&no-inline';
 import logoCompact from '../../brand/logo/TIQNARA_Compact_Horizontal_Obsidian_Transparent.svg?url&no-inline';
+import logoCream from '../../brand/logo/TIQNARA_Compact_Horizontal_Cream_Transparent.svg?url&no-inline';
 ---
 
 <header class="header">
@@ -15,47 +16,94 @@ import logoCompact from '../../brand/logo/TIQNARA_Compact_Horizontal_Obsidian_Tr
 
     <nav class="desktop" aria-label={nav.label}>
       <ul>
-        {nav.links.map((link) => <li><a class="link" href={link.href}>{link.label}</a></li>)}
+        {nav.links.map((link) => <li><a class="link" href={link.href}><span>{link.label}</span></a></li>)}
       </ul>
       <a class="button" href={cta.href}>{cta.label}</a>
     </nav>
 
-    <details class="mobile">
-      <summary>{nav.menuLabel}</summary>
-      <nav class="panel" aria-label={nav.label}>
-        <ul>
-          {nav.links.map((link) => <li><a class="link" href={link.href}>{link.label}</a></li>)}
-        </ul>
-        <a class="button" href={cta.href}>{cta.label}</a>
-      </nav>
-    </details>
+    <button class="toggle" type="button" aria-label={nav.menuLabel} aria-haspopup="dialog" aria-controls="menu">
+      <span class="burger" aria-hidden="true"></span>
+    </button>
   </div>
+
+  <dialog class="drawer" id="menu" aria-label={nav.label} tabindex="-1">
+    <div class="top">
+      <img src={logoCream} alt={site.name} width="515" height="148" />
+      <button class="close" type="button" aria-label={nav.closeLabel}>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+      </button>
+    </div>
+    <nav aria-label={nav.label}>
+      <ul>
+        {nav.links.map((link) => <li><a class="link" href={link.href}><span>{link.label}</span></a></li>)}
+      </ul>
+      <a class="button" href={cta.href}>{cta.label}</a>
+    </nav>
+  </dialog>
 </header>
 
 <script>
-  // Menu tetap berfungsi tanpa JS; skrip ini hanya menutupnya kembali.
-  const menu = document.querySelector<HTMLDetailsElement>('details.mobile');
-  menu?.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('a')) menu.open = false;
+  // <dialog> mengurus Escape, latar, dan fokus yang tetap di dalam menu.
+  const menu = document.querySelector<HTMLDialogElement>('#menu');
+  const desktop = matchMedia('(min-width: 1024px)');
+  document.querySelector('.toggle')?.addEventListener('click', () => {
+    if (desktop.matches) return;
+    menu?.showModal();
+    menu?.focus();
   });
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !menu?.open) return;
-    menu.open = false;
-    menu.querySelector('summary')?.focus();
+  menu?.addEventListener('click', (event) => {
+    // Klik pada dialog itu sendiri di luar panel berarti klik pada latar.
+    const { left } = menu.getBoundingClientRect();
+    const outside = event.target === menu && event.clientX < left;
+    if (outside || (event.target as Element).closest('a, .close')) menu.close();
+  });
+  // Tutup jika layar melebar ke tampilan desktop.
+  desktop.addEventListener('change', () => menu?.close());
+
+  // Garis bawah header muncul setelah halaman digulir.
+  const header = document.querySelector('.header');
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Menandai tautan section yang sedang dibaca.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.header .link')];
+  const spy = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        for (const link of links.filter((l) => l.hash === `#${target.id}`)) {
+          if (isIntersecting) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        }
+      }
+    },
+    { rootMargin: '-45% 0px -54% 0px' },
+  );
+  new Set(links.map((l) => l.hash)).forEach((hash) => {
+    const section = document.querySelector(hash);
+    if (section) spy.observe(section);
   });
 </script>
 
 <style>
   .header {
-    position: relative;
-    border-bottom: var(--line) solid var(--obsidian-line);
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    background: var(--cream);
+    border-bottom: var(--line) solid transparent;
+    transition: border-color var(--fast) ease;
+  }
+
+  .header.scrolled {
+    border-color: var(--obsidian-line);
   }
 
   .bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-block: var(--space-8);
+    height: var(--header-h);
   }
 
   .logo {
@@ -78,61 +126,195 @@ import logoCompact from '../../brand/logo/TIQNARA_Compact_Horizontal_Obsidian_Tr
     text-decoration: none;
   }
 
-  .link:hover {
-    text-decoration: underline;
-    text-underline-offset: var(--space-4);
+  .link span {
+    background: linear-gradient(var(--emerald), var(--emerald)) no-repeat 0 100% / 0 2px;
+    padding-block: var(--space-4);
+    transition: background-size var(--fast) var(--ease);
+  }
+
+  .link:hover span,
+  .link[aria-current] span {
+    background-size: 100% 2px;
   }
 
   .desktop {
     display: none;
   }
 
-  summary {
+  /* Area sentuh 44px; garis burger rata dengan tepi kanan konten. */
+  .toggle,
+  .close {
     display: flex;
     align-items: center;
-    min-height: var(--touch-min);
-    padding-inline: var(--space-16);
-    border: var(--line) solid var(--obsidian-line);
-    border-radius: var(--radius);
-    font: var(--text-ui);
+    justify-content: flex-end;
+    width: var(--touch-min);
+    height: var(--touch-min);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
     cursor: pointer;
-    list-style: none;
   }
 
-  summary::-webkit-details-marker {
+  /* Tanpa JS menu tidak bisa dibuka; tautan yang sama ada di footer. */
+  :global(html:not(.js)) .toggle {
     display: none;
   }
 
-  .mobile[open] summary {
-    border-color: var(--obsidian);
+  /* Tiga garis: elemen ini di tengah, ::before di atas, ::after di bawah. */
+  .burger,
+  .burger::before,
+  .burger::after {
+    display: block;
+    width: var(--space-24);
+    height: 2px;
+    background: var(--obsidian);
   }
 
-  .panel {
+  .burger {
+    position: relative;
+  }
+
+  .burger::before,
+  .burger::after {
     position: absolute;
-    z-index: 1;
-    top: 100%;
-    inset-inline: 0;
-    padding: var(--space-8) var(--page-edge) var(--space-24);
-    background: var(--cream);
-    border-block: var(--line) solid var(--obsidian-line);
+    left: 0;
+    content: '';
   }
 
-  .panel li {
-    border-bottom: var(--line) solid var(--obsidian-line);
+  .burger::before {
+    transform: translateY(calc(-1 * var(--space-8)));
   }
 
-  .panel .link {
+  .burger::after {
+    transform: translateY(var(--space-8));
+  }
+
+  /* Panel meluncur dari kanan, di atas latar yang meredup. */
+  .drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(var(--drawer-w), calc(100% - var(--space-48)));
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0 var(--space-24) var(--space-24);
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--obsidian);
+    color: var(--cream);
+    transform: translateX(100%);
+    transition:
+      transform var(--drawer-time) var(--ease),
+      overlay var(--drawer-time) allow-discrete,
+      display var(--drawer-time) allow-discrete;
+  }
+
+  .drawer::backdrop {
+    background: var(--scrim);
+    opacity: 0;
+    transition:
+      opacity var(--drawer-time) ease,
+      overlay var(--drawer-time) allow-discrete,
+      display var(--drawer-time) allow-discrete;
+  }
+
+  .drawer[open] {
+    transform: none;
+  }
+
+  /* Fokus awal ada di panel; garis fokus baru muncul di tombol dan tautan. */
+  .drawer:focus-visible {
+    outline: none;
+    border-radius: 0;
+  }
+
+  .drawer[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .drawer[open] {
+      transform: translateX(100%);
+    }
+
+    .drawer[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .drawer::backdrop {
+      transition: none;
+    }
+  }
+
+  :global(html:has(.drawer[open])) {
+    overflow: hidden;
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+    margin-inline: calc(-1 * var(--space-24));
+    padding-inline: var(--space-24);
+    border-bottom: var(--line) solid var(--cream-line);
+  }
+
+  /* Logo compact selalu berukuran ponsel di dalam panel. */
+  .top img {
+    width: var(--logo-compact-w);
+    height: auto;
+    margin-left: calc(var(--logo-compact-w) * -0.0417);
+  }
+
+  .close path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  .drawer nav {
+    padding-top: var(--space-8);
+  }
+
+  .drawer li {
+    border-bottom: var(--line) solid var(--cream-line);
+  }
+
+  .drawer .link {
     min-height: var(--space-48);
   }
 
-  .panel .button {
+  .drawer .link span {
+    background-image: linear-gradient(var(--cream), var(--cream));
+  }
+
+  .drawer .button {
     width: 100%;
     margin-top: var(--space-24);
   }
 
+  .drawer .button:hover {
+    background: var(--cream);
+    color: var(--obsidian);
+  }
+
+  .drawer .button:focus-visible {
+    outline-color: var(--cream);
+  }
+
   @media (min-width: 1024px) {
-    .mobile {
+    /* Menu ponsel tidak pernah tampil di desktop, termasuk saat layar dilebarkan. */
+    .toggle,
+    .drawer,
+    .drawer[open] {
       display: none;
+      transition: none;
     }
 
     .desktop,

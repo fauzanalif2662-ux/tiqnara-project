@@ -40,8 +40,9 @@ Terasa seperti dokumen brand yang dicetak rapi: tenang, hangat, presisi.
 - Semua section memakai garis tepi kiri yang sama.
 - Skala jarak: 4, 8, 16, 24, 32, 48, 64, 96, 128px. Jangan memakai angka lain.
 - Jarak vertikal section: 64px di ponsel, 96-128px di desktop.
+- Latar section berselang-seling: Hero Cream, Siapa TIQNARA? Obsidian, Solusi Cream, Filosofi Obsidian, Cara kerja Cream, Kontak Obsidian.
 - Pemisah garis 1px, radius 8px.
-- Elemen khas: balok horizontal selebar konten yang ditumpuk seperti di referensi. Pakai hanya di section Filosofi.
+- Elemen khas: kartu kolom terpisah bergaris tipis tanpa warna latar, dipakai di Siapa TIQNARA?, Solusi, dan Filosofi. Kartu melayang 8px dan berubah Emerald saat ditunjuk atau disentuh.
 - Grafis hanya berasal dari potongan diagonal simbol logo, maksimal di dua tempat.
 
 ### Warna
@@ -73,32 +74,33 @@ Terasa seperti dokumen brand yang dicetak rapi: tenang, hangat, presisi.
 
 1. **Header**: logo; tautan Solusi, Tentang, Cara Kerja; tombol "Konsultasikan kebutuhan".
 2. **Hero**
-   - H1: "Solusi digital untuk pesantren, lembaga tahfizh, dan masjid."
-   - Teks: "Kami berupaya memahami alur kerja lembaga Anda sebelum menentukan solusi."
-   - Tombol: "Konsultasikan kebutuhan". Tautan kedua: "Lihat solusi".
-   - Tagline: "Technology with Purpose."
-3. **Untuk siapa**
-   - Pesantren: "Pencatatan dan koordinasi administrasi yang lebih tertata."
-   - Lembaga tahfizh: "Pengelolaan program belajar dan informasi yang jelas."
-   - Masjid: "Solusi yang disesuaikan dengan kebutuhan digital pengurus masjid."
-   - Organisasi dan bisnis: "Koordinasi, pengelolaan kegiatan, aktivitas dagang, dan solusi khusus."
-4. **Solusi**: daftar baris bergaris tipis, bukan grid kartu.
+   - H1: "Teknologi tertata, lembaga bermakna." Dipecah setelah koma.
+   - Teks: "TIQNARA mengembangkan solusi digital untuk pesantren, lembaga tahfizh, dan masjid, dimulai dengan memahami cara kerja Anda."
+   - Satu tombol di bawah teks: "Hubungi kami", menuju section Kontak. Di ponsel, simbol logo berukuran kecil di kanan H1. Di ponsel dan tablet, navigasi memakai ikon burger yang membuka panel Obsidian dari sisi kanan.
+3. **Siapa TIQNARA?** (tujuan tautan Tentang), latar Obsidian; desktop dua kolom, ponsel satu kolom
+   - Label kecil Cream redup: "Siapa TIQNARA?"
+   - H2: "Teknologi adalah keahlian kami. Manfaat adalah tujuannya." Kalimat kedua mulai di baris baru. Ketebalan 500, lebih ringan dari H2 lain.
+   - Paragraf: "TIQNARA adalah perusahaan teknologi yang berkarya dengan amanah dan ketelitian. Kami memulai dari ekosistem Muslim, dan terbuka bagi organisasi serta bisnis yang lebih luas."
+   - Dua kartu info, bertumpuk di ponsel dan berdampingan jika ruangnya cukup, dengan efek melayang yang sama seperti Solusi:
+     - Fokus awal: "Pesantren, lembaga tahfizh, dan masjid"
+     - Layanan: "SaaS, pengembangan software, dan solusi digital sesuai kebutuhan"
+4. **Solusi**: kartu kolom terpisah (3 kolom di desktop, 2 di tablet, 1 di ponsel), tanpa ikon.
    - Manajemen Pesantren: "Mendukung kebutuhan administrasi dan operasional pesantren."
    - Manajemen Tahfizh: "Mendukung pengelolaan program tahfizh dan pendidikan Al-Qur'an."
    - Meeting Management: "Mendukung pengelolaan dan koordinasi kegiatan pertemuan."
    - Adzan Cloud: "Untuk kebutuhan digital masjid dan lingkungan Muslim."
    - Toko Online: "Mendukung aktivitas penjualan dan perdagangan daring."
    - Custom Software Development: "Pengembangan perangkat lunak sesuai kebutuhan organisasi Anda."
-5. **Tentang (Filosofi)**: H2 "Makna di balik nama TIQNARA", lalu tiga balok bertumpuk.
-   - Tiqniyyah, latar Cream bergaris tepi: "Teknologi adalah alat untuk menyelesaikan masalah."
-   - Itqan, latar Obsidian: "Ketelitian dan kesungguhan dalam setiap karya."
-   - Naf', latar Emerald: "Setiap inovasi seharusnya memberi manfaat nyata."
+5. **Filosofi**: H2 "Makna di balik nama TIQNARA", lalu tiga kartu kolom polos.
+   - Tiqniyyah (Teknologi): "Teknologi adalah alat untuk menyelesaikan masalah, menghubungkan proses, dan membantu pekerjaan manusia."
+   - Itqan (Ketelitian dan kualitas): "Kesungguhan dalam berkarya tercermin pada kualitas produk, desain, dokumentasi, serta pelayanan."
+   - Naf’ (Kebermanfaatan): "Setiap inovasi seharusnya memberi manfaat nyata. Kualitas diukur dari relevansi terhadap kebutuhan, bukan kerumitan teknologi."
 6. **Cara kerja**, langkah berurutan
    - Pahami kebutuhan: "Kami mulai dengan mendengarkan alur kerja lembaga Anda."
    - Rancang solusi: "Kami menyusun rancangan berdasarkan kebutuhan tersebut."
    - Kembangkan: "Kami membangun solusi sesuai rancangan yang disepakati."
    - Tinjau bersama: "Kami meninjau hasilnya bersama tim Anda."
-7. **Kontak**, latar Obsidian: "Ceritakan kebutuhan lembaga Anda." dan satu tombol Cream.
+7. **Kontak**, latar Obsidian: H2 "Pintu kami selalu terbuka.", teks "Ceritakan kebutuhan lembaga Anda atau diskusikan ide kolaborasi bersama kami. Kami menyambut siapa saja yang ingin bertumbuh bersama.", formulir (Nama, Nama lembaga, Nomor WhatsApp, Email opsional, Kebutuhan) langsung di latar Obsidian tanpa kartu Cream, dan satu tombol Cream. Isian tidak disimpan; pesan dibuka di aplikasi email atau WhatsApp pengunjung.
 8. **Footer**: logo, navigasi, @tiqnara, tahun.
 
 Kontak belum tersedia. Tandai `TODO` di `src/data/site.ts`; jangan mengarang nomor atau email.

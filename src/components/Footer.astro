@@ -21,8 +21,8 @@ const year = new Date().getFullYear();
       </nav>
 
       <p class="meta">
+        <span>© {year} {site.name}</span>
         <span>{footer.handle}</span>
-        <span>© {year}</span>
       </p>
     </div>
   </div>
@@ -37,7 +37,7 @@ const year = new Date().getFullYear();
   .inner {
     display: grid;
     gap: var(--space-24);
-    padding-block: var(--space-32);
+    padding-block: var(--space-48) var(--space-24);
     border-top: var(--line) solid var(--cream-line);
   }
 
@@ -71,7 +71,12 @@ const year = new Date().getFullYear();
 
   .meta {
     display: flex;
-    gap: var(--space-24);
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-8) var(--space-24);
+    max-width: none;
+    padding-top: var(--space-24);
+    border-top: var(--line) solid var(--cream-line);
     color: var(--cream-muted);
   }
 
@@ -79,23 +84,11 @@ const year = new Date().getFullYear();
     .inner {
       grid-template-columns: 1fr auto;
       align-items: center;
+      row-gap: var(--space-48);
     }
 
     .meta {
       grid-column: 1 / -1;
-      justify-content: space-between;
-      max-width: none;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .inner {
-      grid-template-columns: 1fr auto auto;
-      column-gap: var(--space-48);
-    }
-
-    .meta {
-      grid-column: auto;
     }
 
     ul {

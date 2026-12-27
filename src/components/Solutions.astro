@@ -5,7 +5,7 @@ import { solutions } from '../data/site';
 <section class="section" id="solusi" aria-labelledby="solusi-judul">
   <div class="container">
     <h2 id="solusi-judul">{solutions.title}</h2>
-    <ul>
+    <ul class="cells">
       {
         solutions.items.map((item) => (
           <li>
@@ -19,42 +19,9 @@ import { solutions } from '../data/site';
 </section>
 
 <style>
-  /* Section sebelumnya sudah memberi jarak bawah. */
-  .section {
-    padding-top: 0;
-    scroll-margin-top: var(--space-48);
-  }
-
-  ul {
-    margin-top: var(--space-32);
-    border-top: var(--line) solid var(--obsidian-line);
-  }
-
-  li {
-    display: grid;
-    gap: var(--space-8) var(--space-32);
-    padding-block: var(--space-24);
-    border-bottom: var(--line) solid var(--obsidian-line);
-  }
-
-  p {
-    color: var(--obsidian-muted);
-  }
-
-  @media (min-width: 768px) {
-    ul {
-      margin-top: var(--space-48);
-    }
-
-    li {
-      grid-template-columns: 1fr 1fr;
-      align-items: baseline;
-    }
-  }
-
   @media (min-width: 1024px) {
-    li {
-      grid-template-columns: 5fr 7fr;
+    .cells {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 </style>

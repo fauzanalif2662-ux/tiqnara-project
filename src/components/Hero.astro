@@ -1,37 +1,45 @@
 ---
-import { site, hero, cta } from '../data/site';
+import { hero } from '../data/site';
+import symbol from '../../brand/logo/TIQNARA_Symbol_Obsidian_Transparent.svg?url&no-inline';
 ---
 
 <section class="hero">
-  <div class="container">
-    <div class="grid">
-      <div class="copy">
-        <h1>{hero.title}</h1>
-        <p class="text">{hero.text}</p>
-        <div class="actions">
-          <a class="button" href={cta.href}>{cta.label}</a>
-          <a class="secondary" href={hero.secondary.href}>{hero.secondary.label}</a>
-        </div>
-      </div>
-
-      <!-- Potongan diagonal kiri dari simbol B5, diperbesar dan dipotong tepi bidang. -->
-      <svg class="cut" viewBox="0 0 100 100" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-        <path d="M14 110.8 V34 L58.8 -10.8 H102 L62 29.2 V72.4 Z"></path>
-      </svg>
+  <div class="container body">
+    <div class="copy">
+      <h1>{hero.title}</h1>
+      <p class="text">{hero.text}</p>
+      <a class="button action" href={hero.button.href}>{hero.button.label}</a>
     </div>
-
-    <p class="tagline" lang="en">{site.tagline}</p>
+    <img class="symbol" src={symbol} alt="" width="100" height="100" />
   </div>
 </section>
 
 <style>
-  .hero {
-    padding-block: var(--space-48) var(--space-24);
+  /* Ponsel: judul di kiri, simbol di tengah ruang sisanya, lalu teks dan tombol
+     selebar layar. */
+  .body {
+    display: grid;
+    grid-template-columns: min-content 1fr;
+    align-items: center;
+    padding-block: var(--space-48) var(--space-64);
   }
 
-  .grid {
-    display: grid;
-    gap: var(--space-48);
+  .copy {
+    display: contents;
+  }
+
+  h1 {
+    white-space: pre-line;
+  }
+
+  .text,
+  .action {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .action {
+    margin-top: var(--space-32);
   }
 
   .text {
@@ -39,59 +47,43 @@ import { site, hero, cta } from '../data/site';
     color: var(--obsidian-muted);
   }
 
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-16) var(--space-24);
-    margin-top: var(--space-32);
+  .symbol {
+    grid-area: 1 / 2;
+    width: var(--symbol-w);
+    height: auto;
+    justify-self: center;
+    animation: ascend var(--slow) var(--ease) both;
   }
 
-  .secondary {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--touch-min);
-    font: var(--text-ui);
-    text-underline-offset: var(--space-4);
-  }
+  /* Simbol terbuka dari bawah ke atas, sekali saat halaman dibuka. */
+  @keyframes ascend {
+    from {
+      clip-path: inset(100% 0 0 0);
+      transform: translateY(var(--space-32));
+    }
 
-  .secondary:hover {
-    text-decoration-thickness: 2px;
-  }
-
-  .cut {
-    width: 100%;
-    height: 160px;
-    border-radius: var(--radius);
-    background: var(--obsidian);
-    fill: var(--cream);
-  }
-
-  .tagline {
-    max-width: none;
-    margin-top: var(--space-48);
-    padding-top: var(--space-24);
-    border-top: var(--line) solid var(--obsidian-line);
-    font: var(--text-h3);
+    to {
+      clip-path: inset(0);
+      transform: none;
+    }
   }
 
   @media (min-width: 768px) {
-    .hero {
-      padding-block: var(--section-y) var(--space-32);
+    .body {
+      grid-template-columns: 1fr auto;
+      column-gap: var(--space-32);
+      min-height: clamp(var(--hero-min), calc(100svh - var(--header-h)), var(--hero-max));
+      padding-block: var(--space-48);
     }
 
-    .grid {
-      grid-template-columns: 7fr 4fr;
-      align-items: center;
+    .copy {
+      display: block;
     }
 
-    .cut {
-      height: auto;
-      aspect-ratio: 1;
-    }
-
-    .tagline {
-      margin-top: var(--section-y);
+    /* File SVG punya ruang kosong 10% di tiap sisi; margin negatif
+       menyejajarkan bentuk simbol dengan tepi konten. */
+    .symbol {
+      margin-right: calc(var(--symbol-w) * -0.1);
     }
   }
 </style>
